@@ -1,0 +1,14 @@
+# Secrets — nunca commitar
+openclaw.json
+.env
+*.env
+
+# Memória diária (opcional — commite se quiser histórico)
+workspace/memory/*.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (se adicionar scripts)
+node_modules/

@@ -1,0 +1,72 @@
+{
+  // Copie para openclaw.json e preencha os valores reais
+  // NUNCA commite openclaw.json — ele contém tokens
+
+  "env": {
+    "ANTHROPIC_API_KEY": "sk-ant-SUBSTITUA"
+  },
+
+  "gateway": {
+    "port": 18789,
+    "bind": "loopback"
+  },
+
+  "agents": {
+    "defaults": {
+      "workspace": "~/.openclaw/workspace",
+
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-5",
+        "fallback": ["anthropic/claude-haiku-4-5"]
+      },
+
+      "models": {
+        "anthropic/claude-sonnet-4-5": {},
+        "anthropic/claude-haiku-4-5": {}
+      },
+
+      "heartbeat": {
+        "every": "30m"
+      },
+
+      "cron": {
+        "enabled": true,
+        "maxConcurrentRuns": 2,
+        "sessionRetention": "7d"
+      }
+    }
+  },
+
+  "channels": {
+    "slack": {
+      "mode": "socket",
+      "botToken": "xoxb-SUBSTITUA",
+      "appToken": "xapp-SUBSTITUA",
+
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+
+      "allowChannels": [
+        "CXXXXXXXX",
+        "CXXXXXXXX"
+      ],
+
+      "mentionRequired": true,
+
+      "threading": {
+        "channels": "per-thread"
+      },
+
+      "delivery": {
+        "maxChunkSize": 4000,
+        "streamMode": "replace"
+      }
+    }
+  },
+
+  "messages": {
+    "groupChat": {
+      "mentionPatterns": ["@loki", "@Loki"]
+    }
+  }
+}
